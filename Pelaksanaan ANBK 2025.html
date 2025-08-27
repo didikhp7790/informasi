@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Kegiatan – Status & Hitung Mundur</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{margin:0;background:#f2f5f7;color:#333}
+  header{background:#0066cc;color:#fff;padding:1.5rem 1rem;text-align:center}
+  .row{display:flex;gap:1.5rem;padding:1.5rem;flex-wrap:wrap;justify-content:center}
+  .col{flex:1 1 320px;background:#fff;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,.1);padding:1.5rem}
+  .col h2{margin-top:0}
+  .badge{display:inline-block;padding:.25rem .6rem;border-radius:12px;font-size:.8rem;color:#fff;margin-bottom:.5rem}
+  .belum{background:#007bff}
+  .sedang{background:#fd7e14}
+  .selesai{background:#28a745}
+  .count{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+  .count div{background:#0066cc;color:#fff;border-radius:6px;min-width:55px;text-align:center;padding:.6rem .4rem;font-weight:bold}
+  .count span{display:block;font-size:.7rem;font-weight:normal}
+  @media(max-width:600px){.row{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Pelaksanaan ANBK 2025</h1>
+  <h2>SMP Negeri 1 Siwalan Kab. Pekalongan</h2>
+</header>
+
+<div class="row">
+  <!-- === KEGIATAN 1 === -->
+  <div class="col">
+    <h2>Hari Selasa</h2>
+    <p><strong>Tanggal :</strong> 26 Agustus 2025</p>
+    <p><strong>Waktu      :</strong> 08:00 – 12:00 WIB</p>
+    <p><strong>Tempat :</strong> Labkomputer 1 dan 2</p>
+    
+    <p><strong>Cek Kesiapan Sistem dan Perangkat Komputer</strong></p>
+    <p><strong>Semua Panitia di Mohon Hadir</strong></p>
+    <span id="badge1" class="badge">Memuat...</span>
+    <div class="count" id="cd1">
+      <div><span id="d1">-</span><span>Hari</span></div>
+      <div><span id="h1">-</span><span>Jam</span></div>
+      <div><span id="m1">-</span><span>Menit</span></div>
+      <div><span id="s1">-</span><span>Detik</span></div>
+    </div>
+  </div>
+
+<!-- === KEGIATAN 2 === -->
+<div class="col">
+  <h2>Hari Rabu</h2>
+  <p><strong>Tanggal :</strong> 27 Agustus 2025</p>
+  <p><strong>Waktu      :</strong> 07:30 – 16:00 WIB</p>
+  <p><strong>Tempat :</strong> Labkomputer 1 dan 2</p>
+  
+  <p><strong>Literasi dan Survey Karakter</strong></p>
+  <span id="badge2" class="badge">Memuat...</span>
+  <div class="count" id="cd2">
+    <div><span id="d2">-</span><span>Hari</span></div>
+    <div><span id="h2">-</span><span>Jam</span></div>
+    <div><span id="m2">-</span><span>Menit</span></div>
+    <div><span id="s2">-</span><span>Detik</span></div>
+  </div>
+</div>
+
+  <!-- === KEGIATAN 3 === -->
+  <div class="col">
+    <h2>Hari Kamis</h2>
+    <p><strong>Tanggal:</strong> 28 Agustus 2025</p>
+    <p><strong>Waktu:</strong> 07:30 – 16:00 WIB</p>
+    <p><strong>Tempat :</strong> Labkomputer 1 dan 2</p>
+    <p><strong>Numerasi dan Survey Lingkungan</p>
+    <span id="badge3" class="badge">Memuat...</span>
+    <div class="count" id="cd3">
+      <div><span id="d3">-</span><span>Hari</span></div>
+      <div><span id="h3">-</span><span>Jam</span></div>
+      <div><span id="m3">-</span><span>Menit</span></div>
+      <div><span id="s3">-</span><span>Detik</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Konfigurasi kegiatan (bisa ditambah lagi)
+  const events = [
+    { id:1, title:"Webinar Cyber Security", start:"2025-08-26T08:30:00", end:"2025-08-26T12:00:00" },
+    { id:2, title:"Pelatihan UI/UX Design", start:"2025-08-27T08:30:00", end:"2025-08-27T16:00:00" },
+    { id:3, title:"Webinar Cyber Security", start:"2025-08-28T08:30:00", end:"2025-08-28T16:00:00" }
+  ];
+
+  function updateEvent(ev){
+    const start = new Date(ev.start).getTime();
+    const end   = new Date(ev.end).getTime();
+    const now   = new Date().getTime();
+
+    const badge   = document.getElementById('badge'+ev.id);
+    const counter = document.getElementById('cd'+ev.id);
+
+    if(now < start){
+      badge.textContent = "Belum berlangsung";
+      badge.className = "badge belum";
+      runCountdown(ev, start);
+    }else if(now >= start && now <= end){
+      badge.textContent = "Sedang berlangsung";
+      badge.className = "badge sedang";
+      counter.innerHTML = "<small>Sedang berlangsung</small>";
+    }else{
+      badge.textContent = "Selesai";
+      badge.className = "badge selesai";
+      counter.innerHTML = "<small>Kegiatan telah selesai</small>";
+    }
+  }
+
+  function runCountdown(ev, target){
+    const ids = {d:'d'+ev.id, h:'h'+ev.id, m:'m'+ev.id, s:'s'+ev.id};
+    const iv = setInterval(()=>{
+      const now = new Date().getTime();
+      const diff = target - now;
+      if(diff <= 0){
+        clearInterval(iv);
+        updateEvent(ev); // refresh status
+        return;
+      }
+      const d = Math.floor(diff/(1000*60*60*24));
+      const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+      const m = Math.floor((diff%(1000*60*60))/(1000*60));
+      const s = Math.floor((diff%(1000*60))/1000);
+      Object.keys(ids).forEach(k=>document.getElementById(ids[k]).textContent = {d,h,m,s}[k]);
+    },1000);
+  }
+
+  events.forEach(updateEvent);
+</script>
+
+</body>
+</html>
